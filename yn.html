@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evolución Educativa | Análisis Tecnológico</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@200;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #c5a059;
+            --bright-gold: #f1d279;
+            --deep-black: #050505;
+            --soft-black: #121212;
+            --text-gray: #b0b0b0;
+        }
+
+        * { box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--deep-black);
+            color: var(--text-gray);
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            line-height: 1.8;
+        }
+
+        /* --- Tipografía --- */
+        h1, h2, h3 { 
+            font-family: 'Cinzel', serif; 
+            color: var(--gold); 
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .accent-text { font-family: 'Playfair Display', serif; font-style: italic; color: var(--bright-gold); }
+
+        /* --- Menú Superior --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            border-bottom: 1px solid var(--gold);
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 20px 0;
+            z-index: 1000;
+        }
+
+        nav a {
+            color: var(--gold);
+            text-decoration: none;
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        nav a:hover { color: var(--bright-gold); text-shadow: 0 0 10px var(--gold); }
+
+        /* --- Hero Section con Imagen de Fondo (Estilo Ejm) --- */
+        header {
+            height: 80vh;
+            /* Imagen de fondo abstracta de tecnología/circuitos con superposición degradada para legibilidad */
+            background: linear-gradient(to bottom, rgba(0,0,0,0.5), var(--deep-black)), 
+                        url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2070') center/cover fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            border-bottom: 1px solid var(--gold);
+        }
+
+        .hero-title { font-size: clamp(2rem, 6vw, 4rem); margin: 0; text-shadow: 0 5px 15px rgba(0,0,0,0.7); }
+
+        /* --- Contenedores --- */
+        .container { max-width: 1000px; margin: 0 auto; padding: 100px 20px; }
+        
+        section { margin-bottom: 50px; }
+
+        .section-title { 
+            font-size: 2.2rem; 
+            margin-bottom: 40px; 
+            position: relative; 
+            display: inline-block;
+            text-align: center;
+            width: 100%;
+        }
+
+        /* --- Estilo de Imagen-Strip (Copiado de Ejm) --- */
+        .image-strip {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-top: 1px solid var(--gold);
+            border-bottom: 1px solid var(--gold);
+            margin: 40px 0;
+            filter: grayscale(30%) brightness(70%);
+            transition: 0.5s;
+        }
+        .image-strip:hover { filter: grayscale(0%) brightness(100%); }
+
+        /* --- Estilo de Tarjetas y Comparativas --- */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .premium-card {
+            background: var(--soft-black);
+            padding: 35px;
+            border: 1px solid rgba(197, 160, 89, 0.1);
+            position: relative;
+            transition: 0.4s;
+        }
+
+        .premium-card:hover { border-color: var(--gold); }
+
+        .premium-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        /* --- Botón Explorar Más --- */
+        .gold-button {
+            display: inline-block;
+            padding: 18px 50px;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            text-decoration: none;
+            letter-spacing: 3px;
+            font-family: 'Cinzel', serif;
+            transition: 0.3s;
+            margin-top: 30px;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .gold-button:hover { background: var(--gold); color: black; box-shadow: 0 0 20px rgba(197, 160, 89, 0.4); }
+
+        footer {
+            border-top: 1px solid var(--gold);
+            padding: 60px 20px;
+            text-align: center;
+            background: #000;
+        }
+
+        @media (max-width: 768px) {
+            nav { gap: 15px; font-size: 0.7rem; padding: 15px 5px; }
+            .hero-title { font-size: 2.5rem; }
+            header { background-attachment: scroll; /* Mejora rendimiento en móviles */ }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#contexto">Contexto</a>
+        <a href="#comparativa">Comparativa</a>
+        <a href="#tecnologias">Tecnologías</a>
+        <a href="#explorar">Explorar</a>
+    </nav>
+
+    <header>
+        <p class="accent-text" style="font-size: 1.2rem; margin-bottom: 10px;">Análisis de la Mediación Tecnológica</p>
+        <h1 class="hero-title">EVOLUCIÓN EDUCATIVA</h1>
+        <div style="width: 80px; height: 1px; background: var(--gold); margin: 25px 0;"></div>
+        <p style="max-width: 700px; font-weight: 200; color: var(--text-gray);">Un estudio objetivo sobre cómo la computación y la conectividad han redefinido la arquitectura del conocimiento humano.</p>
+    </header>
+
+    <div class="container" id="contexto">
+        <h2 class="section-title">Contexto Histórico</h2>
+        <p>La transición educativa no puede entenderse sin observar el hito que supuso la llegada de la computación a las instituciones. Desde la integración de los primeros sistemas de procesamiento de datos en el siglo XX hasta la actual ubicuidad digital, el aula ha dejado de ser un contenedor físico para convertirse en un nodo de una red global.</p>
+        <p>Históricamente, la educación se basaba en la <span class="accent-text">transmisión lineal</span>: un poseedor de la información y un receptor pasivo. Con la evolución de la informática, el conocimiento se ha democratizado, desplazando el enfoque desde la memorización de datos hacia la capacidad de procesarlos, analizarlos y sintetizarlos en tiempo real.</p>
+        <p>Este cambio estructural refleja una metamorfosis en la pedagogía, donde el hardware y el software no son meros accesorios, sino los nuevos mediadores de la experiencia cognitiva humana.</p>
+    </div>
+
+    <div style="background: var(--soft-black); padding: 80px 0;" id="comparativa">
+        <div class="container">
+            <h2 class="section-title">Análisis Comparativo</h2>
+            <div class="feature-grid">
+                <div class="premium-card">
+                    <h3>Era Analógica</h3>
+                    <p>El aprendizaje dependía de la proximidad física a fuentes de información limitadas, como bibliotecas y textos impresos. La evaluación era estrictamente estandarizada, centrada en la reproducción fiel de contenidos predefinidos dentro de un marco temporal sincrónico y rígido.</p>
+                </div>
+                <div class="premium-card">
+                    <h3>Era Hiperconectada</h3>
+                    <p>La descentralización es la norma. El acceso a repositorios globales y el aprendizaje asincrónico permiten una personalización del ritmo educativo. La evaluación se desplaza hacia el desarrollo de competencias críticas, el trabajo colaborativo en la nube y la resolución de problemas complejos mediante herramientas digitales.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="tecnologias">
+        <h2 class="section-title">Tecnologías Clave</h2>
+        
+        <div class="feature-grid">
+            <div style="grid-column: 1 / -1; margin-bottom: 40px;">
+                <p>La integración de herramientas avanzadas ha permitido que la educación alcance niveles de escalabilidad antes impensables. No se trata de reemplazar el razonamiento, sino de potenciarlo a través de sistemas diseñados para la gestión eficiente de la información.</p>
+            </div>
+            
+            <div class="premium-card">
+                <h3>Inteligencia Artificial</h3>
+                <p>La IA actúa como un motor de personalización, analizando patrones de aprendizaje para ajustar los contenidos a las necesidades individuales. Esto optimiza la retención y permite identificar vacíos conceptuales antes de que se conviertan en obstáculos académicos.</p>
+            </div>
+            
+            <div class="premium-card">
+                <h3>Ecosistemas Cloud</h3>
+                <p>Plataformas como Google Workspace han eliminado las fronteras del aula. El documento estático ha muerto, dando paso a entornos de co-creación donde la retroalimentación es instantánea y la colaboración no conoce límites geográficos ni horarios.</p>
+            </div>
+            
+            <div class="premium-card" style="grid-column: 1 / -1;">
+                <h3>Hardware: De la Mainframe al Móvil</h3>
+                <p>Existe una fascinante trayectoria desde las primeras computadoras de investigación, como la IBM 650 que marcó el inicio de la era informática en diversas regiones, hasta los dispositivos móviles contemporáneos. Un smartphone actual supera en órdenes de magnitud la capacidad de procesamiento de aquellas máquinas pioneras, permitiendo que la investigación avanzada esté literalmente en la palma de la mano de cualquier estudiante.</p>
+            </div>
+        </div>
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072" class="image-strip" alt="Red de Datos Global">
+
+    <div style="background: linear-gradient(to bottom, var(--deep-black), #111); padding: 100px 0; text-align: center;" id="explorar">
+        <div class="container">
+            <h2 class="section-title">Explorar Más</h2>
+            <p class="accent-text" style="font-size: 1.4rem;">Sumérgete en la narrativa visual del cambio</p>
+            <p style="max-width: 600px; margin: 0 auto 40px auto;">Para una comprensión más profunda sobre cómo estos dispositivos y redes han moldeado la mente moderna, te invitamos a visualizar nuestro análisis audiovisual detallado.</p>
+            
+            <a href="https://youtu.be/t1gLkXocmho">VER EXPOSICIÓN EN YOUTUBE</a>
+        </div>
+    </div>
+
+    <footer>
+        <h3 style="margin-bottom: 10px; font-size: 1rem;">La Tecnología como Legado Educativo</h3>
+        <p style="font-size: 0.8rem; color: #555;">Análisis de la Transformación Digital | Cali, 2026</p>
+    </footer>
+
+</body>
+</html>
